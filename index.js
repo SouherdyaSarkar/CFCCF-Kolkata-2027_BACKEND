@@ -39,11 +39,11 @@ app.get("/api/sheet-data", async (req, res) => {
     // const spreadsheetId = process.env.GOOGLE_SHEET_ID;
     const sheetName = "Registrations"; // Your sheet tab name
 
-    if (!spreadsheetId) {
-      return res.status(500).json({
-        error: "Google Sheet ID not configured in environment variables.",
-      });
-    }
+    // if (!spreadsheetId) {
+    //   return res.status(500).json({
+    //     error: "Google Sheet ID not configured in environment variables.",
+    //   });
+    // }
 
     // Construct the CSV export URL
     const csvUrl = `https://docs.google.com/spreadsheets/d/11bREdD2rABgUuzf4s6ZLcs10kYHp3ZHBcRdOacU5BuE/gviz/tq?tqx=out:csv&sheet=${sheetName}`;
