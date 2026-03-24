@@ -70,11 +70,11 @@ jobs:
 
           # 2️⃣ Clear any existing process with this name to prevent conflicts
           # we use || true so the script doesn't fail if the process isn't there
-          pm2 delete iem-singapore-backend || true
+          pm2 delete cfccf-london-backend || true
 
           # 3️⃣ Start the app fresh
           # --update-env ensures the new .env values are loaded
-          pm2 start app.js --name iem-singapore-backend --update-env
+          pm2 start index.js --name cfccf-london-backend --update-env
 
           # 4️⃣ Save to ensure persistence after reboot
           pm2 save
@@ -82,4 +82,4 @@ jobs:
           # 5️⃣ Wait 2 seconds and show status + logs (to catch instant crashes)
           sleep 2
           pm2 list
-          pm2 status iem-singapore-backend
+          pm2 status cfccf-london-backend
