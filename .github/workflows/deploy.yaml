@@ -76,6 +76,13 @@ jobs:
           # --update-env ensures the new .env values are loaded
           pm2 start index.js --name cfccf-london-backend --update-env
 
+          # 2️⃣ Configure Startup Persistence
+          # This specifically extracts the sudo command line from the pm2 startup output
+          STARTUP_CMD=$(pm2 startup | grep "sudo" | sed 's/^[[:space:]]*//')
+          if [ ! -z "$STARTUP_CMD" ]; then
+            eval $STARTUP_CMD
+          fi
+
           # 4️⃣ Save to ensure persistence after reboot
           pm2 save
 
