@@ -16,6 +16,7 @@ const registrationSchema = new mongoose.Schema({
   cast: { type: String, default: '' },
   producer: { type: String, default: '' },
   directorsByte: { type: String, default: '' },
+  utrNumber: { type: String, required: true, trim: true },
 }, { timestamps: true });
 
 export default mongoose.model('Registration', registrationSchema);

@@ -17,12 +17,13 @@ router.post('/', async (req, res) => {
       cast,
       producer,
       directorsByte,
+      utrNumber,
     } = req.body;
 
-    if (!uid || !name || !projectTitle || !trailerLink || !fullFilmLink) {
+    if (!uid || !name || !projectTitle || !trailerLink || !fullFilmLink || !utrNumber) {
       return res.status(400).json({
         success: false,
-        error: 'uid, name, projectTitle, trailerLink and fullFilmLink are required.',
+        error: 'uid, name, projectTitle, trailerLink, fullFilmLink and utrNumber are required.',
       });
     }
 
@@ -42,6 +43,7 @@ router.post('/', async (req, res) => {
       cast: cast || '',
       producer: producer || '',
       directorsByte: directorsByte || '',
+      utrNumber: utrNumber.trim(),
     };
 
     const newEntry = await Registration.create(payload);
